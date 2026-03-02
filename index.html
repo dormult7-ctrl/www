@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"/>
+  <title>Arcane Realm</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ЗАГРУЗКА -->
+<div id="loading-screen">
+  <div class="loading-content">
+    <div class="loading-orb"></div>
+    <h1 class="game-title">ARCANE REALM</h1>
+    <p class="loading-sub">Инициализация магического мира...</p>
+    <div class="loading-bar-wrap"><div class="loading-bar" id="loading-bar"></div></div>
+  </div>
+</div>
+
+<!-- ГЛАВНОЕ МЕНЮ -->
+<div id="main-menu" class="hidden">
+  <div class="menu-bg-particles" id="mainmenu-particles"></div>
+  <div class="main-menu-content">
+    <h1 class="game-title">ARCANE REALM</h1>
+    <p class="menu-sub">Выбери действие</p>
+    <div class="main-menu-buttons">
+      <button type="button" class="btn-play btn-menu" id="btn-new-game">Новая игра</button>
+      <button type="button" class="btn-play btn-menu btn-menu-secondary" id="btn-load">Продолжить</button>
+      <button type="button" class="btn-play btn-menu btn-menu-secondary" id="btn-settings">Настройки</button>
+      <button type="button" class="btn-play btn-menu btn-menu-secondary" id="btn-quit">Выход</button>
+    </div>
+  </div>
+</div>
+
+<!-- НАСТРОЙКИ -->
+<div id="settings-screen" class="hidden">
+  <div class="settings-panel">
+    <h2 class="settings-title">Настройки</h2>
+    <div class="settings-row">
+      <label>Общая громкость</label>
+      <input type="range" id="setting-master" min="0" max="100" value="100"/>
+      <span id="setting-master-val">100%</span>
+    </div>
+    <div class="settings-row">
+      <label>Музыка</label>
+      <input type="range" id="setting-music" min="0" max="100" value="70"/>
+      <span id="setting-music-val">70%</span>
+    </div>
+    <div class="settings-row">
+      <label>Звуки</label>
+      <input type="range" id="setting-sfx" min="0" max="100" value="80"/>
+      <span id="setting-sfx-val">80%</span>
+    </div>
+    <div class="settings-row settings-row-mute">
+      <label for="setting-mute">Без звука</label>
+      <input type="checkbox" id="setting-mute" title="Отключить всю музыку и звуки"/>
+    </div>
+    <div class="settings-actions">
+      <button type="button" class="btn-play" id="btn-settings-back">Назад</button>
+      <button type="button" class="btn-play btn-menu-secondary" id="btn-settings-restart">Начать заново</button>
+      <button type="button" class="btn-play btn-menu-secondary" id="btn-settings-quit">Выход</button>
+    </div>
+  </div>
+</div>
+
+<!-- ШАГ 1: НИК -->
+<div id="nick-screen" class="hidden">
+  <div class="menu-bg-particles" id="nick-particles"></div>
+  <div class="nick-content">
+    <h1 class="game-title">ARCANE REALM</h1>
+    <p class="menu-sub">Введи имя и выбери цвет шара героя</p>
+    <div class="color-row" id="color-row">
+      <button type="button" class="color-btn selected" data-color="#c97bff" title="Фиолетовый"><span class="color-swatch" style="background:#c97bff"></span></button>
+      <button type="button" class="color-btn" data-color="#6ec6ff" title="Голубой"><span class="color-swatch" style="background:#6ec6ff"></span></button>
+      <button type="button" class="color-btn" data-color="#60e070" title="Зелёный"><span class="color-swatch" style="background:#60e070"></span></button>
+      <button type="button" class="color-btn" data-color="#ffd060" title="Золотой"><span class="color-swatch" style="background:#ffd060"></span></button>
+      <button type="button" class="color-btn" data-color="#ff6a40" title="Оранжевый"><span class="color-swatch" style="background:#ff6a40"></span></button>
+      <button type="button" class="color-btn" data-color="#e060a0" title="Розовый"><span class="color-swatch" style="background:#e060a0"></span></button>
+    </div>
+    <div class="difficulty-row">
+      <span class="difficulty-label">Сложность:</span>
+      <button type="button" class="difficulty-btn" data-difficulty="easy">Лёгкий</button>
+      <button type="button" class="difficulty-btn selected" data-difficulty="medium">Средний</button>
+      <button type="button" class="difficulty-btn" data-difficulty="hard">Сложный</button>
+    </div>
+    <div class="nick-form">
+      <input type="text" id="nick-input" class="nick-input"
+        placeholder="Твой ник..." maxlength="18" autocomplete="off" spellcheck="false"/>
+      <button class="btn-play" id="btn-nick-confirm">Продолжить →</button>
+    </div>
+    <p class="nick-hint">От 2 до 18 символов</p>
+  </div>
+</div>
+
+<!-- ШАГ 2: ИНСТРУКЦИЯ -->
+<div id="instruction-screen" class="hidden">
+  <div class="menu-bg-particles" id="instr-particles"></div>
+  <div class="instr-panel">
+    <div class="instr-header">
+      <span class="instr-greeting">Привет, <span id="instr-nick-name">Маг</span>!</span>
+      <h2 class="instr-title">⚔️ Arcane Realm — Руководство</h2>
+    </div>
+    <div class="instr-grid">
+      <div class="instr-card">
+        <div class="instr-card-icon">🎯</div>
+        <h3>Цель игры</h3>
+        <p>Прокачайся до <b>уровня 5</b> на <b>карте 1</b> → найди <b>🌀 портал</b> → убей босса → откроется <b>карта 2</b>. На второй карте достигни уровня <b>10</b> и убей финального босса.</p>
+      </div>
+      <div class="instr-card">
+        <div class="instr-card-icon">🕹️</div>
+        <h3>Управление</h3>
+        <p><span class="key">W A S D</span> — движение</p>
+        <p><span class="key">↑ ← ↓ →</span> — тоже движение</p>
+        <p><span class="key">Q</span> <span class="key">E</span> <span class="key">R</span> или <span class="key">1</span> <span class="key">2</span> <span class="key">3</span> — способности (или клик по иконке)</p>
+        <p><span class="key">ПРОБЕЛ</span> или кнопка <b>⬆ Улучшить</b> сверху — меню прокачки (пауза)</p>
+      </div>
+      <div class="instr-card">
+        <div class="instr-card-icon">⚡</div>
+        <h3>Способности</h3>
+        <p>⚡ <b>Q — Суперудар</b>: ×3 урон (КД 15с)</p>
+        <p>🛡️ <b>E — Щит</b>: непробиваемость 5 сек (КД 25с)</p>
+        <p>❄️ <b>R — Заморозка</b>: стоп врагам (КД 30с)</p>
+        <p>🔮 <b>R — Рывок</b>: телепорт (КД 12с)</p>
+        <p class="hint-small">Получай способности убивая <span style="color:#d070ff">редких</span> и <span style="color:#ffd060">элитных</span> мобов</p>
+      </div>
+      <div class="instr-card">
+        <div class="instr-card-icon">👾</div>
+        <h3>Враги</h3>
+        <p><span class="enemy-dot" style="background:#40b050"></span> <b>Зелёные</b> — 1-й круг</p>
+        <p><span class="enemy-dot" style="background:#e0a030"></span> <b>Жёлтые</b> — 2-й круг</p>
+        <p><span class="enemy-dot" style="background:#c03060"></span> <b>Красные</b> — 3-й круг</p>
+        <p style="color:#d070ff"><span class="enemy-dot" style="background:#d070ff"></span> <b>Редкие</b> — 2× HP, дают способность</p>
+        <p style="color:#9ca0b0"><span class="enemy-dot" style="background:#9ca0b0"></span> 🪝 <b>Хукер</b> — тянет крюком!</p>
+        <p style="color:#ffd060"><span class="enemy-dot" style="background:#ffd060"></span> <b>Элитные</b> — 4× HP, способность + бонус</p>
+        <p>💀 <b>Боссы</b> — фазы, AoE, оглушения, призывы</p>
+      </div>
+      <div class="instr-card">
+        <div class="instr-card-icon">💀</div>
+        <h3>Штраф за смерть</h3>
+        <p>При смерти теряешь <b>50% накопленного XP</b>.</p>
+        <p>Если XP < 0 — теряешь <b>уровень</b>.</p>
+        <p>Улучшения и способности <b>сохраняются</b>.</p>
+        <p>⚠️ Играй осторожно — прогресс откатится!</p>
+      </div>
+      <div class="instr-card">
+        <div class="instr-card-icon">📈</div>
+        <h3>Прокачка</h3>
+        <p>За убийства получаешь <b>XP</b> и <b>⚡ Энергию</b>. Нажми <b>ПРОБЕЛ</b> или кнопку <b>⬆ Улучшить</b> сверху по центру — откроется меню улучшений (пауза).</p>
+        <p>Портал появится когда достигнешь нужного уровня на карте.</p>
+      </div>
+    </div>
+    <button class="btn-play btn-start-game" id="btn-start-game">▶ НАЧАТЬ ИГРУ</button>
+  </div>
+</div>
+
+<!-- ИГРА -->
+<div id="game-screen" class="hidden">
+  <!-- HUD -->
+  <div id="hud">
+    <div id="hud-left">
+      <div class="hud-row">
+        <span class="hud-label">❤️</span>
+        <div class="bar-wrap"><div id="hp-bar" class="bar hp-bar"></div></div>
+        <span class="hud-val" id="hp-text">100/100</span>
+      </div>
+      <div class="hud-row">
+        <span class="hud-label" id="level-badge">LV<span id="player-level">1</span></span>
+        <div class="bar-wrap"><div id="exp-bar" class="bar exp-bar"></div></div>
+        <span class="hud-val" id="exp-text">0/100</span>
+      </div>
+    </div>
+    <div id="hud-center">
+      <div id="hud-nick-label"><span id="hud-avatar">🧙</span> <span id="hud-nick-name">—</span></div>
+      <div id="hud-stage-label">📍 Карта <span id="hud-stage">1</span></div>
+      <button id="btn-upgrade" class="upgrade-btn upgrade-btn-center">⬆ УЛУЧШИТЬ (ПРОБЕЛ)</button>
+    </div>
+    <div id="hud-right">
+      <div id="mana-display">⚡ <span id="mana-val">0</span></div>
+      <button id="btn-settings-ingame" class="upgrade-btn" title="Настройки">⚙</button>
+    </div>
+  </div>
+
+  <!-- Бар босса -->
+  <div id="boss-hud" class="hidden">
+    <div id="boss-title">💀 <span id="boss-name-label">Босс</span></div>
+    <div id="boss-bar-wrap"><div id="boss-bar"></div></div>
+    <div id="boss-hp-text">—</div>
+  </div>
+
+  <!-- Способности -->
+  <div id="ability-bar">
+    <div class="ability-slot" id="slot-q">
+      <div class="ability-key">Q</div>
+      <div class="ability-icon" id="icon-q">—</div>
+      <div class="ability-name" id="name-q"></div>
+      <div class="ability-cd" id="cd-q"></div>
+      <div class="cd-overlay" id="overlay-q"></div>
+    </div>
+    <div class="ability-slot" id="slot-e">
+      <div class="ability-key">E</div>
+      <div class="ability-icon" id="icon-e">—</div>
+      <div class="ability-name" id="name-e"></div>
+      <div class="ability-cd" id="cd-e"></div>
+      <div class="cd-overlay" id="overlay-e"></div>
+    </div>
+    <div class="ability-slot" id="slot-r">
+      <div class="ability-key">R</div>
+      <div class="ability-icon" id="icon-r">—</div>
+      <div class="ability-name" id="name-r"></div>
+      <div class="ability-cd" id="cd-r"></div>
+      <div class="cd-overlay" id="overlay-r"></div>
+    </div>
+  </div>
+
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Джойстик -->
+  <div id="joystick-area">
+    <div id="joystick-base"><div id="joystick-knob"></div></div>
+  </div>
+
+  <div id="portal-hint" class="hidden">🌀 Портал открыт! Найди и войди!</div>
+  <div id="status-effect" class="hidden"></div>
+</div>
+
+<!-- ПЕРЕХОД УРОВНЯ -->
+<div id="level-transition" class="hidden">
+  <div class="transition-content">
+    <div class="transition-icon" id="transition-icon">⚔️</div>
+    <h2 id="transition-title">УРОВЕНЬ 2</h2>
+    <p id="transition-sub">Новые земли. Новые враги.</p>
+  </div>
+</div>
+
+<!-- ПОБЕДА НАД БОССОМ -->
+<div id="boss-victory" class="hidden">
+  <div class="victory-content">
+    <div class="victory-icon">🏆</div>
+    <h2 id="victory-title">БОСС ПОВЕРЖЕН!</h2>
+    <p id="victory-sub">Открывается следующий уровень...</p>
+    <button class="btn-play" id="btn-continue">Продолжить →</button>
+  </div>
+</div>
+
+<!-- ФИНАЛ -->
+<div id="win-screen" class="hidden">
+  <div class="win-content">
+    <div class="win-icon">👑</div>
+    <h1 class="game-title">ПОБЕДА!</h1>
+    <p id="win-nick-label" class="win-name">Маг</p>
+    <p id="win-stats" class="win-stats">Ты покорил Arcane Realm!</p>
+    <button class="btn-play" id="btn-show-results">Результаты</button>
+    <button class="btn-play btn-play-secondary" id="btn-play-again">🔄 Играть снова</button>
+  </div>
+</div>
+
+<!-- ЭКРАН РЕЗУЛЬТАТОВ (показывается сразу после победы) -->
+<div id="result-screen" class="hidden">
+  <div class="result-panel">
+    <h2 class="result-title">Результаты забега</h2>
+    <div class="result-grid">
+      <div class="result-item"><span class="result-label">Время</span><span id="result-time">—</span></div>
+      <div class="result-item"><span class="result-label">Время босса</span><span id="result-boss-time">—</span></div>
+      <div class="result-item"><span class="result-label">Убийств</span><span id="result-kills">—</span></div>
+      <div class="result-item"><span class="result-label">Урон нанесён</span><span id="result-dmg-dealt">—</span></div>
+      <div class="result-item"><span class="result-label">Урон получен</span><span id="result-dmg-taken">—</span></div>
+    </div>
+    <div class="result-best" id="result-best"></div>
+    <p class="result-local-hint">Рекорды хранятся на этом устройстве (разные компьютеры и телефоны — свои таблицы).</p>
+    <div class="result-table-wrap">
+      <table class="result-table"><thead><tr><th>Игрок</th><th>Время</th><th>Убийств</th><th>Урон</th></tr></thead><tbody id="result-table-body"></tbody></table>
+    </div>
+    <button type="button" class="btn-play" id="btn-result-close">Играть снова</button>
+  </div>
+</div>
+
+<!-- МЕНЮ АПГРЕЙДОВ -->
+<div id="upgrade-screen" class="hidden" data-open="0">
+  <div class="upgrade-panel">
+    <div class="upgrade-col-left">
+      <h2>⬆ УЛУЧШЕНИЯ</h2>
+      <div id="upgrade-mana-display">⚡ Энергия: <span id="upg-mana">0</span></div>
+      <div id="upgrades-list"></div>
+      <div class="admin-panel">
+        <div class="admin-divider">— — —</div>
+        <div class="admin-input-row">
+          <input type="password" id="admin-input" class="admin-input" placeholder="🔑 Код тестировщика" maxlength="10"/>
+          <button id="admin-btn" class="admin-btn">Ввести</button>
+        </div>
+        <div id="admin-status"></div>
+        <div id="admin-bonus-row" class="hidden" style="margin-top:8px;">
+          <button id="admin-bonus-btn" class="admin-btn" style="width:100%;">+500 ⚡ и +200 XP (тест)</button>
+          <button id="admin-boss-btn" class="admin-btn" style="width:100%;margin-top:6px;">⚔️ Сразу к боссу</button>
+          <button id="admin-kill-boss-btn" class="admin-btn" style="width:100%;margin-top:4px;">💀 Убить босса</button>
+          <button id="admin-map2-btn" class="admin-btn" style="width:100%;margin-top:4px;">🗺️ На карту 2</button>
+        </div>
+      </div>
+      <button class="btn-close-upg" id="btn-close-upg">✕ Вернуться в игру</button>
+    </div>
+    <div class="upgrade-col-right">
+      <div class="profile-card">
+        <div class="profile-avatar">🔮</div>
+        <div class="profile-name" id="profile-nick">Маг</div>
+        <div class="profile-level">Уровень <span id="profile-lvl">1</span></div>
+        <div class="profile-stats">
+          <div class="stat-row"><span class="stat-icon">❤️</span><span class="stat-label">HP</span><span class="stat-val" id="pstat-hp">—</span></div>
+          <div class="stat-row"><span class="stat-icon">⚔️</span><span class="stat-label">Урон</span><span class="stat-val" id="pstat-atk">—</span></div>
+          <div class="stat-row"><span class="stat-icon">🎯</span><span class="stat-label">Радиус</span><span class="stat-val" id="pstat-range">—</span></div>
+          <div class="stat-row"><span class="stat-icon">💨</span><span class="stat-label">Скорость</span><span class="stat-val" id="pstat-speed">—</span></div>
+          <div class="stat-row"><span class="stat-icon">✨</span><span class="stat-label">Реген</span><span class="stat-val" id="pstat-regen">—</span></div>
+          <div class="stat-row"><span class="stat-icon">💀</span><span class="stat-label">Убийств</span><span class="stat-val" id="pstat-kills">—</span></div>
+        </div>
+        <div class="profile-abilities">
+          <div class="profile-ab-title">🔮 Способности</div>
+          <div id="profile-abilities-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- СМЕРТЬ -->
+<div id="death-screen" class="hidden">
+  <div class="death-panel">
+    <div class="death-skull">💀</div>
+    <h2 id="death-title">Ты пал...</h2>
+    <p id="death-stats"></p>
+    <p id="death-penalty" class="death-penalty"></p>
+    <button class="btn-play" id="btn-respawn">🔄 Возродиться</button>
+  </div>
+</div>
+
+<div id="notifications"></div>
+<div id="pause-badge" class="hidden">⏸ ПАУЗА</div>
+
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
